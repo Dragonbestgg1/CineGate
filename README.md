@@ -34,3 +34,28 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Stripe Checkout (coursework test mode)
+
+Create an ignored `.env.local` file in the project root and set:
+
+```dotenv
+STRIPE_SECRET_KEY=sk_test_your_key_here
+CINEGATE_BASE_URL=http://localhost:3000
+```
+
+Use a Stripe test/sandbox secret key only. Never commit the key or put it in a
+`NEXT_PUBLIC` variable. Restart the dev server after changing the file.
+`CINEGATE_BASE_URL` is optional for localhost; set it to the app's origin for
+other hosts. The checkout uses Stripe's hosted payment page.
+
+Try a booking with no seats (inline error), then choose available seats and
+complete test Checkout with Stripe's test card `4242 4242 4242 4242`, a future
+expiry and any three-digit CVC. A successful return shows a modal only after
+the server fetches the session and confirms the test payment and booking total.
+Use Checkout's back button to test cancellation. The contact form uses custom
+inline validation and does not send its values anywhere.
+
+This demo uses sample seat availability. Successful test payment does not
+reserve seats, issue tickets or persist orders. Real fulfillment would require
+verified Stripe webhooks plus a database/seat-locking workflow.
