@@ -5,6 +5,7 @@ import { TheaterSeatSelect } from "react-seat-select";
 import type { Seat, TicketType } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
 import { CheckoutResultNotice } from "@/components/checkout-result";
+import { Select } from "@/components/ui/form-controls";
 import type { CheckoutResult } from "@/lib/stripe-checkout";
 
 function CinemaScreen() {
@@ -157,28 +158,21 @@ export default function BookingPanel({
 
       <aside className="h-fit rounded-2xl bg-slate-950 p-6 text-white">
         <h2 className="text-xl font-bold">Your booking</h2>
-        <label
-          htmlFor="ticket-type"
-          className="mt-5 block text-sm text-slate-300"
-        >
-          Ticket type
-        </label>
-        <select
+        <Select
           id="ticket-type"
+          label="Ticket type"
+          labelClassName="mt-5 text-slate-300"
           value={ticketTypeId}
           disabled={pending}
-          onChange={(event) => {
-            setTicketTypeId(event.target.value);
+          onValueChange={(value) => {
+            setTicketTypeId(value);
             setError("");
           }}
-          className="mt-2 w-full cursor-pointer rounded-lg bg-white p-2 text-slate-900"
-        >
-          {ticketTypes.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.name} - {formatPrice(item.priceCents)}
-            </option>
-          ))}
-        </select>
+          options={ticketTypes.map((item) => ({
+            value: item.id,
+            label: `${item.name} - ${formatPrice(item.priceCents)}`,
+          }))}
+        />
         <p className="mt-5 text-sm text-slate-300">
           Seats:{" "}
           {selectedSeats.length ? selectedSeats.join(", ") : "Choose seats"}

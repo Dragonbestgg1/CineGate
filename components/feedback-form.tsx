@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Input, Textarea } from "@/components/ui/form-controls";
 
 type FeedbackField = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FeedbackField, string>>;
@@ -10,8 +11,6 @@ const fields = [
   { name: "email", label: "Email" },
   { name: "message", label: "Message" },
 ] as const;
-
-const fieldClass = "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-purple-700 focus:ring-2 focus:ring-purple-200 aria-invalid:border-red-600";
 
 export default function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -54,7 +53,6 @@ export default function FeedbackForm() {
           "aria-required": true,
           "aria-invalid": Boolean(error),
           "aria-describedby": error ? id + "-error" : undefined,
-          className: fieldClass,
           onChange: () => {
             if (submitted) setSubmitted(false);
             if (error) setErrors((previous) => ({ ...previous, [name]: undefined }));
@@ -65,8 +63,8 @@ export default function FeedbackForm() {
           <div key={name}>
             <label htmlFor={id} className="mb-2 block text-sm font-semibold text-slate-900">{label}</label>
             {name === "message"
-              ? <textarea {...control} rows={5} />
-              : <input {...control} type={name === "email" ? "email" : "text"} autoComplete={name} />}
+              ? <Textarea {...control} rows={5} />
+              : <Input {...control} type={name === "email" ? "email" : "text"} autoComplete={name} />}
             {error && <p id={id + "-error"} role="alert" className="mt-1 text-sm text-red-700">{error}</p>}
           </div>
         );
